@@ -308,7 +308,7 @@ GameObject:
   - component: {fileID: 1047488493}
   - component: {fileID: 1047488492}
   m_Layer: 0
-  m_Name: prop
+  m_Name: nos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -390,8 +390,9 @@ GameObject:
   - component: {fileID: 1354093017}
   - component: {fileID: 1354093016}
   - component: {fileID: 1354093022}
+  - component: {fileID: 1354093023}
   m_Layer: 0
-  m_Name: fourpropCube
+  m_Name: dron
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -505,15 +506,15 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1354093015}
-  m_LocalRotation: {x: 0, y: 0, z: 0.07837211, w: 0.99692416}
-  m_LocalPosition: {x: 7.1, y: 3, z: 9.38}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.1, y: 0.05, z: 9.38}
   m_LocalScale: {x: 1, y: 0.1, z: 1}
   m_Children:
   - {fileID: 963194228}
   - {fileID: 1047488490}
   m_Father: {fileID: 0}
   m_RootOrder: 2
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 8.99}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1354093022
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -521,7 +522,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1354093015}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: df17e841762d9a34cbeeb796248aa735, type: 3}
   m_Name: 
@@ -536,12 +537,40 @@ MonoBehaviour:
   Kd_r: 0.003
   output_attenuation: 1
   Kp5: 0.4
-  Ki5: 0
+  Ki5: 0.6
   Kd5: 0
-  Kp6: 0.00019
+  Kp6: 0.05
   Ki6: 0
-  Kd6: 0.005
-  wind: 0.5
+  Kd6: 0
+  wind: 0
+--- !u!114 &1354093023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1354093015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3072a31b075b4046b938b64f786b9ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 0}
+  velocity_control: 1
+  Kp: 8
+  Ki: 5
+  Kd: 0
+  Kp_r: 0.005
+  Ki_r: 0
+  Kd_r: 0.003
+  output_attenuation: 1
+  Kp5: 0.4
+  Ki5: 0.2
+  Kd5: 0
+  Kp6: 0.05
+  Ki6: 0.4
+  Kd6: 0
+  wind: 0
 --- !u!1 &1902427863
 GameObject:
   m_ObjectHideFlags: 0

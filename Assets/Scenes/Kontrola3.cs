@@ -49,10 +49,10 @@ public class Kontrola3 : MonoBehaviour
     private float v_scalar_x; // skalarna vrednost hitrosti
     private float v_scalar_z;
 
-    private float omega_scalar_1;
-    private float omega_scalar_2;
-    private float omega_scalar_3;
-    private float omega_scalar_4;
+    //private float omega_scalar_1;
+    //private float omega_scalar_2;
+    //private float omega_scalar_3;
+    //private float omega_scalar_4;
 
     private Vector3 v_r; // relative velocity
     private Vector3 omega_r; // relative angular velocity
@@ -64,11 +64,11 @@ public class Kontrola3 : MonoBehaviour
     private Vector3 x_parallel; // za dolocitev preslikave hitrosti
     private Vector3 z_parallel;
 
-    public float velocity_control;
+    public float velocity_control=1.0f;
 
     private Transform t;
 
-	private float error_prior1; // PID prop1
+	private float error_prior1; // PID
 	private float integral_prior1;
 	private float error1;
 	private float desired_value1;
@@ -139,12 +139,12 @@ public class Kontrola3 : MonoBehaviour
 	public float output_attenuation=1.0f;
 
 	public float Kp5=0.4f;
-	public float Ki5=0.1f;
+	public float Ki5=0.6f;
 	public float Kd5=0.0f;
 
-	public float Kp6=0.00019f;
-	public float Ki6;
-	public float Kd6=0.005f;
+	public float Kp6=0.05f;
+	public float Ki6=0.4f;
+	public float Kd6=0.0f;
 
 	private double cur_time;
     private double last_time;
@@ -184,6 +184,7 @@ public class Kontrola3 : MonoBehaviour
 		bias4=0;
 		bias5=9.82f/4;
 		bias6=0;
+		last_time=Time.fixedTime-0.02;
     }
 
     void FixedUpdate()
@@ -219,11 +220,11 @@ public class Kontrola3 : MonoBehaviour
         }
         if (Input.GetKey("k"))
         {
-        	desired_value6=-1.0f;
+        	desired_value6=10.0f;
         }
         if (Input.GetKey("j"))
         {
-        	desired_value6=1.0f;
+        	desired_value6=-10.0f;
         }
 
 
@@ -284,9 +285,11 @@ public class Kontrola3 : MonoBehaviour
 		//omega_scalar_3 = -omega.z+omega.x;
 		//omega_scalar_4 = +omega.z+omega.x;
 
-		cur_time=Time.realtimeSinceStartup;
+		cur_time=Time.fixedTime;
+		Debug.Log("cur_time:"+cur_time);
 		dt=(float)cur_time-(float)last_time;
 		last_time=cur_time;
+		Debug.Log("dt:"+dt);
 
 		//Debug.DrawLine(h1,h1+v_map_1,Color.blue); // MODRO: projicirani vektorji hitrosti
 		//Debug.DrawLine(h2,h2+v_map_2,Color.blue);
@@ -356,14 +359,22 @@ public class Kontrola3 : MonoBehaviour
 		error_prior6=error6;
 		integral_prior6=integral6;
 
+		Debug.Log("out1:"+output1);
+		Debug.Log("out2:"+output2);
+		Debug.Log("out3:"+output3);
+		Debug.Log("out4:"+output4);
+		Debug.Log("out5:"+output5);
 		Debug.Log("out6:"+output6);
-		Debug.Log("actual_value6:"+actual_value6);
-		Debug.Log("desired6:"+desired_value6);
 
-		F1m=(-output3-output4+output5+output6); // Force magnitude
-		F2m=(+output3-output4+output5-output6);
-		F3m=(-output3+output4+output5-output6);
-		F4m=(+output3+output4+output5+output6);
+		
+		//Debug.Log("actual_value6:"+actual_value6);
+		//Debug.Log("desired6:"+desired_value6);
+		//Debug.Log("out6:"+output6);
+
+		F1m=(-output3-output4+output5-output6); // Force magnitude
+		F2m=(+output3-output4+output5+output6);
+		F3m=(-output3+output4+output5+output6);
+		F4m=(+output3+output4+output5-output6);
 
 		F1=t.up.normalized*F1m; // vektorji sile
     	F2=t.up.normalized*F2m;
@@ -405,8 +416,8 @@ public class Kontrola3 : MonoBehaviour
 
 	void OnGUI()
 	{
-		//s = "1Kp:"+Kp*error1+"\n"+"1Ki:"+Ki*integral1+"\n"+"1Kd:"+Kd*derivative1+"\n"+"2Kp:"+Kp*error2+"\n"+"2Ki:"+Ki*integral2+"\n"+"2Kd:"+Kd*derivative2+"\n";
-	  //GUI.Label(new Rect(0,0,500,500),s);
+        // Make a background box
+        GUI.Box(new Rect(10,10,100,90), "d1:"+derivative1);
 	}
 }
 

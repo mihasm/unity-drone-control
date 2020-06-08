@@ -29,7 +29,7 @@ public class Kontrola : MonoBehaviour
 	private float integral;
 	private float derivative;
 	private float output;
-	private float bias;
+	private float bias=0.0f;
 	public float Kp;
 	public float Ki;
 	public float Kd;
