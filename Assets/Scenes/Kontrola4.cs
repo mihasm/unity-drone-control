@@ -106,6 +106,7 @@ public class Kontrola4 : MonoBehaviour
     
     private Vector3 imu_rotation;
     private Vector3 imu_velocity;
+    private Vector3 imu_velocity_global;
     private Vector3 imu_position;
 
     private KalmanFilter filter1;
@@ -287,10 +288,16 @@ public class Kontrola4 : MonoBehaviour
 	}
 
 	void calculate_stuff_from_imu_data() {
-		imu_velocity = acceleration*dt+imu_velocity;
-		imu_position = imu_velocity*dt+imu_position;
 		imu_rotation = Mathf.Rad2Deg*omega*dt+imu_rotation;
 		imu_rotation = new Vector3(normalize_angle(imu_rotation.x),normalize_angle(imu_rotation.y),normalize_angle(imu_rotation.z));
+
+		imu_velocity = acceleration*dt+imu_velocity;
+		imu_velocity_global = imu_velocity;
+		
+		imu_velocity_global = Quaternion.AngleAxis(imu_rotation.x, Vector3.forward) * imu_velocity_global;
+		imu_velocity_global = Quaternion.AngleAxis(imu_rotation.y, Vector3.up) * imu_velocity_global;
+		imu_velocity_global = Quaternion.AngleAxis(imu_rotation.z, Vector3.left) * imu_velocity_global;
+		imu_position = imu_velocity_global*dt+imu_position;
 	}
 
 	void get_propeller_positions () {
