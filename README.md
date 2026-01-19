@@ -72,7 +72,7 @@ A Unity-based quadcopter/drone physics simulation implementing advanced PID cont
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/unity-drone-control.git
+   git clone https://github.com/mihasm/unity-drone-control.git
    ```
 
 2. Open the project in Unity:
