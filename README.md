@@ -27,6 +27,19 @@ A Unity-based quadcopter/drone physics simulation implementing advanced PID cont
 - Torque compensation for rotational stability
 - Height control with integral windup protection
 
+#### Euler Angle Control (`Kontrola3.cs`)
+- Six-degree-of-freedom control using Euler angles
+- Position and orientation stabilization
+- Advanced PID cascade for translation and rotation
+- Direct angle-based control for precise maneuvers
+
+#### Kalman Filter Enhanced Control (`Kontrola4.cs`)
+- IMU simulation with sensor noise modeling
+- Kalman filtering for state estimation
+- Averaging filters for signal smoothing
+- Gaussian noise simulation for realistic sensor data
+- Advanced state estimation and control
+
 ### Key Components
 
 - **Force Application**: Realistic thrust vector application at propeller positions
@@ -73,16 +86,33 @@ A Unity-based quadcopter/drone physics simulation implementing advanced PID cont
 
 4. Configure the drone:
    - Select the drone GameObject in the scene
-   - Attach either `Kontrola.cs` or `Kontrola2.cs` script
+   - Attach one of the controller scripts:
+     - `Kontrola.cs`: Basic vertical stabilization
+     - `Kontrola2.cs`: Full quadcopter control (recommended)
+     - `Kontrola3.cs`: Euler angle-based control
+     - `Kontrola4.cs`: Advanced control with Kalman filtering
    - Adjust PID parameters in the Inspector for desired behavior
 
 ## Usage
 
+### Choosing a Controller
+
+The repository includes four different drone control implementations, each demonstrating different approaches to flight control:
+
+- **Kontrola.cs**: Start here for basic PID concepts
+- **Kontrola2.cs**: Production-ready quadcopter control
+- **Kontrola3.cs**: Alternative control using Euler angles
+- **Kontrola4.cs**: Advanced control with sensor simulation
+
 ### Basic Setup
 1. Create a GameObject with a Rigidbody component
 2. Add a collider (BoxCollider recommended for drone body)
-3. Attach the control script (`Kontrola.cs` or `Kontrola2.cs`)
-4. Position four child objects at propeller locations (for Kontrola2.cs)
+3. Attach one of the controller scripts:
+   - `Kontrola.cs`: Simple vertical control
+   - `Kontrola2.cs`: Full quadcopter control
+   - `Kontrola3.cs`: Euler angle control
+   - `Kontrola4.cs`: Kalman filter enhanced control
+4. Position four child objects at propeller locations (for advanced controllers)
 5. Run the scene and use keyboard controls to fly
 
 ### PID Tuning
@@ -106,7 +136,9 @@ Assets/
 ├── Scenes/
 │   ├── SampleScene.unity          # Main demo scene
 │   ├── Kontrola.cs               # Basic PID controller
-│   └── Kontrola2.cs              # Advanced quadcopter controller
+│   ├── Kontrola2.cs              # Advanced quadcopter controller
+│   ├── Kontrola3.cs              # Euler angle control system
+│   └── Kontrola4.cs              # Kalman filter enhanced control
 └── Terrain/
     └── New Terrain.asset         # Terrain for outdoor simulation
 ```
